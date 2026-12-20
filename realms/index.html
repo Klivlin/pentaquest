@@ -1,0 +1,436 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#110f19"><title>Две легенды · Настольные игры</title><style>
+*{box-sizing:border-box}body{margin:0;color:#ffefd6;font:16px/1.45 system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0,#302138,transparent 65%),#0e0d16;min-height:100vh}main,header{width:min(1160px,93%);margin:auto}header,.row,.between{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.between{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid #ffffff20;margin-bottom:26px}a{color:inherit;text-decoration:none}.brand{font: bold 21px Georgia;letter-spacing:1px}.brand b,small,.gold{color:#ebbd7c}h1,h2,h3,p{margin:0 0 12px}h1,h2,h3{font-family:Georgia,serif;line-height:1.04;font-weight:normal}h1{font-size:clamp(36px,4.6vw,67px);letter-spacing:-.04em}h2{font-size:34px}h3{font-size:24px}p,.muted{color:#c0b9cb}small{display:block;font:bold 11px/1.55 system-ui;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}button,input,.btn{font:600 15px system-ui;color:inherit;background:#ffffff09;border:1px solid #ffffff29;padding:12px 17px;border-radius:9px;cursor:pointer;transition:.18s}button:hover,.btn:hover,.on{background:#ffcf8520;border-color:#ffc780;transform:translateY(-2px)}input{display:block;width:100%;margin:7px 0 17px;cursor:text}button:disabled{opacity:.42;pointer-events:none}.primary{background:linear-gradient(110deg,#ffdfa4,#e8a963);border-color:#ffe2ae;color:#241526}.primary:hover{background:#ffe5b6}.duel .primary{background:linear-gradient(105deg,#f0d7ff,#c398fd);border-color:#efdfff}
+.covers,.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-bottom:30px}.cover{position:relative;overflow:hidden;border-radius:19px;border:1px solid #ffffff36;min-height:clamp(510px,75vh,720px);display:flex;align-items:end;isolation:isolate;background:#191321}.art,.cover:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;transition:transform .65s}.cover:after{content:'';background:linear-gradient(transparent 37%,#100c1866 55%,#100c18 88%);z-index:-1}.cover:hover .art{transform:scale(1.035)}.caption{padding:6%;width:100%;text-shadow:0 2px 12px #120e1c}.caption p{max-width:440px;color:#eddfeb;margin-bottom:23px}.tag{position:absolute;top:23px;left:25px;border:1px solid #fff4;background:#18111d80;border-radius:50px;padding:7px 14px;font-size:13px}.duel small{color:#deb8ff}.caption .btn{display:flex;justify-content:space-between;align-items:center;text-shadow:none;padding:15px 20px;font-size:17px}
+.panel,dialog{background:#1b1826;border:1px solid #ffffff21;border-radius:16px;padding:22px;color:inherit}.panel{margin-bottom:14px}.setup{align-self:center}.option{display:flex;align-items:center;text-align:left;width:100%;gap:13px;margin:7px 0}.option svg{flex-shrink:0}.option span{flex:1}.option em,.card em{display:block;color:#bfb6cf;font:normal 13px/1.4 system-ui;margin-top:3px}.layout{grid-template-columns:1.28fr 1fr;align-items:start}.map{width:100%;display:block;max-height:64vh;overflow:visible}.hex{cursor:pointer;outline:none}.hex text{pointer-events:none;font-family:system-ui;fill:white;font-weight:bold;paint-order:stroke;stroke:#130f1b;stroke-width:3px}.hex:hover polygon,.hex:focus polygon{stroke:white;stroke-width:4;filter:brightness(1.3)}.players{display:flex;gap:9px;margin:12px 0;flex-wrap:wrap}.player{border:1px solid #ffffff21;background:#ffffff06;padding:11px 15px;flex:1;border-radius:10px;min-width:120px;overflow-wrap:anywhere}.player.active{border-color:currentColor;background:#ffffff10}.player div,.logs{font-size:14px;color:#c8bfd2}.logs div{border-top:1px solid #fff1;padding:7px 0}.logs div:first-child{color:#ffdaa4}.hand{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:7px;margin:12px 0}.card{text-align:left;padding:10px;font-size:14px;background:linear-gradient(140deg,#463253,#231d32);min-height:110px}.card b{display:block;font:22px Georgia;color:#ffd392}.card.on{box-shadow:0 0 0 2px #ffc484}.card em{font-size:12px}.note{border-left:2px solid #e8ad60;padding-left:12px;font-size:14px;margin:10px 0 15px}dialog{width:min(560px,94%);max-height:86vh}dialog::backdrop{background:#070511ce;backdrop-filter:blur(6px)}.row{margin:10px 0}.narrow{max-width:580px;margin:3vh auto}#status{font-size:14px;color:#86d3bc}.tiny{font-size:13px;padding:8px 11px}.notice{color:#ffb77a;overflow-wrap:anywhere}button,main{overflow-wrap:anywhere}
+@media(max-width:800px){.layout,.covers{grid-template-columns:1fr;gap:10px}.cover{min-height:490px}.layout .cover{min-height:280px}.layout .cover .caption p{display:none}.layout .cover .art{object-position:center}.panel{padding:14px}.map{max-height:54vh}.players{gap:5px}.player{padding:8px;font-size:14px}.player div{font-size:12px}header{padding:12px 0;margin-bottom:12px}.brand{font-size:17px}h2{font-size:27px}.tag{top:12px;left:13px}.logs{font-size:13px}.hand{grid-template-columns:repeat(3,1fr)}.card{padding:7px;font-size:12px}.row{gap:6px}button{padding:10px}.desktop{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><body><div id="root"></div><dialog id="dialog"></dialog><script>
+const colors=['#ffaf55','#66dcf1','#da9cfa','#9ee576']
+const races=[
+['Кочевники',5,'−1 к цене степей'],['Горцы',5,'−1 к цене гор'],['Дриады',5,'−1 к цене лесов'],['Старатели',4,'+1 за каждую гору'],['Лисы',4,'+1 за каждый лес'],['Призраки',5,'Нет потерь при обороне'],['Гвардия',6,'Численный перевес'],['Пастухи',4,'+1 за каждую степь']]
+const perks=[['Крылатые',3,'Любой регион доступен'],['Боевые',3,'−1 к цене атаки на соперника'],['Богатые',4,'+4 при выборе'],['Древние',4,'+2 за ход в упадке'],['Великие',5,'Большой резерв'],['Звёздные',3,'+2 за центр'],['Хитрые',4,'+1 за захват у соперника'],['Мирные',4,'+2 за ход без атак на соперника']]
+const land=['Степь','Горы','Лес']
+const heroes=[
+['Сурт','Пепельный рыцарь','Ближний бой · +1 к атаке при 7 ОЗ и меньше',17,'Гончая',5],
+['Эйра','Стрелок севера','Дальний бой · после манёвра лечит себя на 1',13,'Сокол',4],
+['Нокс','Ткач теней','Ближний бой · манёвр на 3 клетки',15,'Тень',6],
+['Иона','Жрица зари','Дальний бой · +1 к защите, пока жив спутник',14,'Страж',6]]
+// Тип, сила, усиление, название, эффект
+const cards=[
+['А',4,2,'Натиск',''],['Щ',3,2,'Парирование',''],['◆',2,3,'Разведка','Добор карты после боя'],['◆',3,1,'Выпад',''],['✦',0,2,'Передышка','Восстановить 2 ОЗ герою'],['✦',0,1,'Замысел','Взять 2 карты'],
+['А',5,1,'Огонь горна','При победе ещё 1 урон'],['Щ',4,2,'Шипы','Нанести 1 урон нападающему'],['А',3,3,'Град стрел','Добор карты после боя'],['◆',3,2,'Северный ветер','При победе восстановить 2 ОЗ герою'],['А',2,3,'Из тени','+3 против защиты'],['Щ',5,1,'Мираж','Добор карты после боя'],['А',4,2,'Суд света','При победе восстановить 2 ОЗ герою'],['◆',3,2,'Благословение','Восстановить 1 ОЗ герою после боя']]
+function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const seq=n=>Array.from({length:n},(_,i)=>i)
+const board=[]
+for(let r=-3;r<=3;r++)for(let q=-3;q<=3;q++)if(Math.abs(q+r)<=3)board.push({q,r,t:((q+2*r+12)%3),zone:Math.abs(q+r)<=1?0:q+r>1?1:2})
+function dist(a,b){let q=board[a].q-board[b].q,r=board[a].r-board[b].r;return Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r))}
+function log(g,s){g.log.unshift(s);g.log.length=Math.min(12,g.log.length)}
+function begin(mode,ps){
+ let g={mode,p:ps.map(({name,h,bot})=>({name,h,bot})),turn:0,round:1,log:[],end:''}
+ if(mode==='realm'){
+ g.b=board.map((_,i)=>({o:-1,n:[5,9,16,18,20,27,31].includes(i)?1:0}))
+ let ks=shuffle(seq(8));g.market=shuffle(seq(8)).map((r,i)=>({r,k:ks[i],gold:0}))
+ g.p.forEach(p=>Object.assign(p,{gold:5,pool:0,army:null,old:null}))
+ prepare(g)
+ }else{
+ g.ap=2;g.phase='play'
+ g.p.forEach((p,i)=>{
+ let h=heroes[p.h],s=p.h*2+6
+ p.units=[{at:i?20:16,hp:h[3],max:h[3]},{at:i?26:10,hp:h[5],max:h[5]}]
+ p.hand=[];p.deck=shuffle([0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,5,5,s,s,s,s,s,s+1,s+1,s+1,s+1,s+1]);p.pile=[]
+ draw(p,5)
+ })
+ log(g,'Герои выходят на арену.')
+ }
+ return g
+}
+function prepare(g){
+ let p=g.p[g.turn];g.raids=0;g.die=null
+ g.phase=p.army?'ready':'pick'
+ log(g,'Ход · '+p.name)
+}
+function owned(g,i,old=false){return g.b.flatMap((c,j)=>c.o===i&&!!c.old===old?[j]:[])}
+function price(g,j){
+ let c=g.b[j],a=g.p[g.turn].army,t=board[j].t
+ return Math.max(1,2+c.n+(t===1)-(a.r===t)-(a.k===1&&c.o>=0&&c.o!==g.turn))
+}
+function targets(g){
+ let p=g.p[g.turn],area=owned(g,g.turn)
+ if(!p.army||!p.pool)return []
+ return board.flatMap(({q,r},j)=>!area.includes(j)&&(p.army.k===0||(area.length?area.some(a=>dist(a,j)===1):Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r))===3))&&price(g,j)<=p.pool+3?[j]:[])
+}
+function score(g,i){
+ let p=g.p[i],a=p.army,all=owned(g,i),old=owned(g,i,true)
+ return all.length+old.length+(old.length&&p.old?.k===3?2:0)+(a?all.filter(j=>[7,3,4][board[j].t]===a.r).length+(a.k===5&&all.includes(18)?2:0)+(a.k===7&&!g.raids?2:0):0)
+}
+function finish(g){
+ let p=g.p[g.turn],s=score(g,g.turn);p.gold+=s;log(g,p.name+' получает '+s+' монет.')
+ g.turn=(g.turn+1)%g.p.length
+ if(!g.turn&&++g.round>8){
+ g.round=8;let max=Math.max(...g.p.map(x=>x.gold))
+ g.end=g.p.filter(x=>x.gold===max).map(x=>x.name).join(' и ')+' · '+max+' монет';return
+ }
+ prepare(g)
+}
+function recycle(g,a){
+ if(a)g.market.push({...a,gold:0})
+}
+function realm(g,{a,j}){
+ let i=g.turn,p=g.p[i],c=g.b[j],f=g.phase
+ if(a==='pick'&&f==='pick'&&seq(5).includes(j)&&g.market[j]&&p.gold>=j){
+ let [v]=g.market.splice(j,1);g.market.slice(0,j).forEach(x=>x.gold++)
+ p.army=v;p.gold+=v.gold-j+(v.k===2?4:0);p.pool=races[v.r][1]+perks[v.k][1];g.phase='raid'
+ log(g,p.name+' · '+races[v.r][0])
+ }else if(a==='decline'&&f==='ready'){
+ recycle(g,p.old);p.old=p.army;p.army=null;p.pool=0
+ g.b.forEach(c=>{if(c.o===i){if(c.old){c.o=-1;c.n=0;c.old=false}else{c.old=true;c.n=1}}})
+ log(g,p.name+' уходит в упадок.');finish(g)
+ }else if(a==='ready'&&f==='ready'){
+ for(let j of owned(g,i)){p.pool+=g.b[j].n-1;g.b[j].n=1}
+ g.phase='raid'
+ }else if(a==='raid'&&f==='raid'&&targets(g).includes(j)){
+ let n=price(g,j),last=n>p.pool
+ if(last){g.die=[0,0,0,1,2,3][Math.floor(Math.random()*6)];log(g,'Кубик подкрепления · +'+g.die);g.phase='deploy';if(n>p.pool+g.die)return true}
+ if(c.o>=0&&c.o!==i){
+ let victim=g.p[c.o];if(!c.old)victim.pool+=c.n-(victim.army.r===5?0:1)
+ g.raids++;if(p.army.k===6)p.gold++
+ }
+ c.n=Math.min(n,p.pool);p.pool-=c.n;c.o=i;c.old=false
+ log(g,p.name+' захватывает регион '+(j+1))
+ if(!p.pool)g.phase='deploy'
+ }else if(a==='deploy'&&f==='raid')g.phase='deploy'
+ else if(a==='lift'&&['deploy','raid'].includes(f)&&c?.o===i&&!c.old&&(c.n>1||f==='raid')){
+ if(f==='raid'&&c.n>1)return false
+ p.pool++;if(!--c.n)c.o=-1
+ }else if(a==='put'&&f==='deploy'&&c?.o===i&&!c.old&&p.pool){c.n++;p.pool--}
+ else if(a==='finish'&&f==='deploy'){
+ let area=owned(g,i);if(area.length){for(let n=0;n<p.pool;n++)g.b[area[n%area.length]].n++;p.pool=0}
+ finish(g)
+ }else return false
+ return true
+}
+function draw(p,n){while(n--)if(p.deck.length)p.hand.push(p.deck.pop());else p.units[0].hp-=2}
+function heal(p,n){let u=p.units[0];if(u.hp>0)u.hp=Math.min(u.max,u.hp+n)}
+function used(p,j){let [id]=p.hand.splice(j,1);p.pile.push(id);return id}
+function reach(g,u,n){
+ let p=g.p[g.turn],s=new Set([p.units[u].at]),enemy=g.p[1-g.turn].units.filter(x=>x.hp>0)
+ while(n-->0)for(let i of [...s])board.forEach((_,j)=>{if(dist(i,j)===1&&!enemy.some(x=>x.at===j))s.add(j)})
+ return [...s].filter(j=>!p.units.some(x=>x.hp>0&&x.at===j))
+}
+function canHit(g,u,v){
+ let p=g.p[g.turn],x=p.units[u],y=g.p[1-g.turn].units[v]
+ return x?.hp>0&&y?.hp>0&&(dist(x.at,y.at)===1||(!u&&[1,3].includes(p.h)&&board[x.at].zone===board[y.at].zone))
+}
+function check(g){
+ let alive=g.p.filter(p=>p.units[0].hp>0)
+ if(alive.length<2){g.end=alive[0]?.name||'Ничья';return true}
+}
+function actionEnd(g){
+ if(check(g))return
+ g.phase='play'
+ if(--g.ap>0)return
+ if(g.p[g.turn].hand.length>7){g.phase='discard';return}
+ g.turn=1-g.turn;if(!g.turn)g.round++;g.ap=2
+}
+function duel(g,{a,u,v,j}){
+ let i=g.turn,p=g.p[i],e=g.p[1-i],f=g.phase
+ if(f==='defend'){
+ if(a!=='defend'||!(j===-1||Number.isInteger(j)&&['Щ','◆'].includes(cards[e.hand[j]]?.[0])))return false
+ let {u,v,id}=g.fight,x=p.units[u],y=e.units[v],def=j===-1?-1:used(e,j)
+ let atk=cards[id][1]+(id===10&&def>=0?3:0)+(!u&&p.h===0&&x.hp<=7?1:0)
+ let block=def<0?0:cards[def][1]+(e.h===3&&e.units[1].hp>0?1:0)
+ let n=Math.max(0,atk-block);if(n&&id===6)n++
+ y.hp-=n;if(def===7)x.hp--
+ if([2,8].includes(id))draw(p,1);if([2,11].includes(def))draw(e,1)
+ if(n&&[9,12].includes(id))heal(p,2);if(!n&&def===9)heal(e,2)
+ if(id===13)heal(p,1);if(def===13)heal(e,1)
+ log(g,cards[id][3]+' ('+atk+') / '+(def<0?'без защиты':cards[def][3]+' ('+block+')')+' · урон '+n)
+ p.pile.push(id);delete g.fight;actionEnd(g)
+ }else if(f==='discard'&&a==='discard'&&Number.isInteger(j)&&p.hand[j]!=null){
+ used(p,j);if(p.hand.length<=7){g.ap=1;actionEnd(g)}
+ }else if(f==='move'&&a==='move'&&[0,1].includes(u)&&!g.moved.includes(u)&&p.units[u].hp>0&&reach(g,u,g.range).includes(v)){
+ p.units[u].at=v;g.moved.push(u)
+ if(p.units.every((x,k)=>x.hp<=0||g.moved.includes(k)))actionEnd(g)
+ }else if(f==='move'&&a==='stop')actionEnd(g)
+ else if(f==='play'){
+ if(a==='walk'&&(j===-1||Number.isInteger(j)&&p.hand[j]!=null)){
+ g.range=(p.h===2?3:2)+(j===-1?0:cards[used(p,j)][2]);g.moved=[];g.phase='move'
+ draw(p,1);if(p.h===1)heal(p,1);check(g);log(g,p.name+' · манёвр на '+g.range)
+ }else if(a==='scheme'&&Number.isInteger(j)&&[4,5].includes(p.hand[j])){
+ let id=used(p,j);if(id===4)heal(p,2);else draw(p,2)
+ log(g,p.name+' · '+cards[id][3]);actionEnd(g)
+ }else if(a==='hit'&&[0,1].includes(u)&&[0,1].includes(v)&&canHit(g,u,v)&&Number.isInteger(j)&&['А','◆'].includes(cards[p.hand[j]]?.[0])){
+ g.fight={u,v,id:p.hand.splice(j,1)[0]};g.phase='defend'
+ }else return false
+ }else return false
+ return true
+}
+function actor(g){return g.phase==='defend'?1-g.turn:g.turn}
+function apply(g,i,m){if(!g||g.end||actor(g)!==i||!m)return false;return g.mode==='realm'?realm(g,m):duel(g,m)}
+function bot(g){
+ let i=actor(g),p=g.p[i],f=g.phase
+ if(g.mode==='realm'){
+ if(f==='pick')return {a:f,j:Math.floor(Math.random()*Math.min(3,g.market.length,p.gold+1))}
+ if(f==='ready')return {a:p.pool+owned(g,i).reduce((n,j)=>n+g.b[j].n-1,0)<2&&g.round<8?'decline':'ready'}
+ if(f==='raid'){let j=targets(g).sort((a,b)=>price(g,a)-price(g,b))[0];return j==null?{a:'deploy'}:{a:'raid',j}}
+ return {a:'finish'}
+ }
+ let pick=types=>p.hand.map((id,j)=>({j,c:cards[id]})).filter(x=>types.includes(x.c[0])).sort((x,y)=>y.c[1]-x.c[1])[0]?.j??-1
+ if(f==='defend')return {a:f,j:pick('Щ◆')}
+ if(f==='discard')return {a:f,j:0}
+ if(f==='move'){
+ for(let u of [0,1])if(!g.moved.includes(u)&&p.units[u].hp>0){
+ let d=j=>dist(j,g.p[1-i].units[0].at),v=reach(g,u,g.range).sort((a,b)=>d(a)-d(b))[0]
+ if(v!=null&&d(v)<d(p.units[u].at))return {a:'move',u,v}
+ }
+ return {a:'stop'}
+ }
+ let j=pick('А◆')
+ if(j>=0)for(let v of [0,1])for(let u of [0,1])if(canHit(g,u,v))return {a:'hit',u,v,j}
+ if(pick('✦')>=0&&p.units[0].hp<p.units[0].max-1)return {a:'scheme',j:pick('✦')}
+ return {a:'walk',j:-1}
+}
+function scene(mode){
+ let day=mode==='realm',s=day?21:312,r=()=>((s=s*16807%2147483647)/2147483647)
+ let pal=day?['#563557','#e57050','#ffbd6d','#fff3b1','#b65040','#793041','#411f37','#1a1424']:['#171533','#58368e','#bd83ec','#ffe8fa','#734aad','#472873','#281b50','#110f25']
+ let path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>',dot=(x,y,n,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+n+'" fill="'+c+'"/>'
+ let a='<svg class="art" viewBox="0 0 640 680" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+mode+'" x2="0" y2="1">'+pal.slice(0,4).map((c,i)=>'<stop offset="'+i*.18+'" stop-color="'+c+'"/>').join('')+'</linearGradient></defs><rect width="640" height="680" fill="url(#'+mode+')"/>'
+ for(let i=0;i<130;i++)a+=dot(r()*640,r()*310,r()*1.3,'#fff5d9aa')
+ let x=day?392:335,y=day?209:203
+ for(let n of [154,140,126,113])a+=dot(x,y,n,n===113?pal[3]:'#ffffff16')
+ for(let i=0;i<26;i++){let x=r()*750-130,y=r()*185+90,w=r()*180;a+=path(`M${x} ${y}l${w} -5 -${w*.4} 4 80 1 -210 3Z`,'#fff3d830')}
+ function ridge(y,c,h){
+ let d='M-10 700';for(let i=-10;i<670;i+=14)d+=' L'+i+' '+Math.round(y+Math.sin(i/49)*16-r()*h-Math.abs(320-i)*.29)
+ a+=path(d+'V700Z',c)
+ }
+ ridge(363,pal[4],55);ridge(385,pal[5],38)
+ function tower(x,y,w,h){
+ let l=x-w/2,c=pal[7]
+ a+=path(`M${l} 420V${y}h${w}V420Z`,c)
+ a+=path(`M${x} ${y}h${w/2}v${420-y}h-${w/2}Z`,pal[6])
+ a+=path(`M${l-7} ${y+3}Q${x} ${y-h*.56} ${x} ${y-h}Q${x+4} ${y-h*.4} ${x+w/2+7} ${y+3}Z`,c)
+ a+=path(`M${x} ${y-h}l${w/2+7} ${h+3}h-7Z`,'#ffb763')
+ for(let u=0;u<3;u++)for(let v=0;v<4;v++)if(r()>.36)a+=`<rect x="${l+4+u*(w-8)/3}" y="${y+10+v*18}" width="3" height="9" fill="#ffb751"/>`
+ if(h>60)a+=path(`M${x} ${y-h}v-37q20 10 54 3l-17 10 13 4q-28 4-48-9v29Z`,'#a12436')
+ }
+ if(day){
+ for(let args of [[215,292,40,47],[374,241,35,67],[277,219,36,52],[324,177,44,77],[314,251,81,39],[258,283,36,66],[358,300,46,74],[414,320,29,44],[192,341,26,38]])tower(...args)
+ a+=path('M0 405L130 389 158 355 227 362 257 325 325 317 359 344 408 337 457 394 640 430V700H0Z',pal[7])
+ a+=path('M257 325L325 317 278 342 265 402 248 362 211 398Z M360 345L407 338 388 360 382 407Z',pal[6])
+ for(let i=0;i<12;i++){let x=r()*160+55,y=r()*109+123;a+=path(`M${x} ${y}q8 -1 11 4q5 -9 14 -9q-10 4-13 13Z`,pal[6])}
+ }else{
+ a+=path('M330 356Q462 242 594 282L553 295 638 316 527 314Q469 308 394 370Z M338 328Q540 343 603 380L464 359 418 401Z','#ac3257')
+ a+=path('M165 411L205 327 264 293 278 219Q278 159 323 154L333 119 346 155Q391 168 386 232L406 269 385 289 472 329 536 489H113Z',pal[7])
+ a+=path('M326 210Q226 193 225 90Q250 157 335 184Q409 153 441 89Q441 192 344 213L335 241Z','#35204e')
+ a+=path('M225 90Q247 165 335 191Q422 157 441 89Q413 162 335 200Q249 171 225 90M335 200L348 183 335 155 323 183Z','#f4be82')
+ a+=path('M272 223L333 204 400 225 348 220 335 266 321 220Z M298 242L311 270 331 289 304 277Z M376 240L365 268 342 288 369 275Z','#624583')
+ a+=path('M298 228L324 235 321 241ZM371 228L347 235 350 241Z','#ffb768')
+ a+=path('M203 314L266 280 327 329 261 303 190 342Z M383 281L467 310 506 369 449 330 357 329Z M186 360L258 319 317 351 254 333Z M388 353L455 337 517 393 450 355Z','#48316b')
+ a+=path('M82 61L235 340 226 355 208 351Z','#d4c7fc')
+ a+=path('M82 61L224 344 212 350Z','#8666b6')
+ a+=path('M156 366L203 346 245 326 267 299 260 332 233 352 264 413 244 425 213 361 175 375Z','#fbc88a')
+ }
+ for(let i=0;i<100;i++){
+ let x=r()*640,y=473-Math.abs(x-320)*.37+r()*45,h=25+r()*92
+ a+=path(`M${x} ${y-h}l${-h*.21} ${h*.65} 9 -5 -15 ${h*.4}h${h*.42+12}l-16 -${h*.4} 10 5Z`,pal[7])
+ }
+ ridge(485,pal[7],14)
+ for(let i=0;i<75;i++)a+=dot(r()*640,310+r()*290,r()*2,day?'#ffab60':'#edbfff')
+ return a+'</svg>'
+}
+function symbol(i){
+ return '<svg viewBox="0 0 48 48" width="36" height="36" fill="currentColor"><path d="'+[
+ 'M4 5L19 17H29L44 5 39 22 33 25 36 34 24 45 12 34 15 25 9 22ZM14 26L21 33V27ZM34 26L27 27V33Z',
+ 'M24 2L30 15 46 8 38 24 46 40 30 33 24 46 18 33 2 40 10 24 2 8 18 15ZM24 13L16 24 24 35 32 24Z',
+ 'M39 7A21 21 0 1 0 42 37Q8 38 20 9L25 3ZM33 11L36 20 45 23 36 26 33 35 30 26 21 23 30 20Z',
+ 'M24 1L29 14 43 5 34 20 47 24 34 29 43 43 29 34 24 47 19 34 5 43 14 29 1 24 14 20 5 5 19 14ZM24 14L16 24 24 34 32 24Z'][i]+'" fill-rule="evenodd"/></svg>'
+}
+const $=s=>document.querySelector(s),root=$('#root')
+const uid=()=>crypto.randomUUID().replaceAll('-','')
+let me=sessionStorage.ashId||uid();sessionStorage.ashId=me
+let mode,host=false,room='',online=false,state=null,g=null,pending=null,clients=[],timer,focusUnit=0,chosen=-1,selected=-1,notice='',last=0
+let key,topic,seen={},nickname=localStorage.ashName||'',hero=0
+function mine(){return state.ps.findIndex(x=>x.id===me)}
+function view(s,i){
+ let t=structuredClone(s)
+ if(t.g?.mode==='duel'){
+ t.g.p.forEach((p,k)=>{p.deck=p.deck.length;if(k!==i)p.hand=p.hand.length})
+ if(t.g.fight)delete t.g.fight.id
+ }
+ return t
+}
+function change(){
+ state.rev++;g=state.g;reset();render()
+ if(online){sessionStorage['ash'+room]=JSON.stringify(state);broadcast()}
+ clearTimeout(timer)
+ if(g&&!g.end&&g.p[actor(g)].bot)timer=setTimeout(()=>{if(apply(g,actor(g),bot(g)))change()},550)
+}
+function reset(){selected=-1;chosen=-1;focusUnit=g?.mode==='duel'&&g.p[mine()]?.units[0].hp<=0?1:0;notice=''}
+function request(m){
+ if(host){handle(me,m,state.rev);return}
+ pending={id:me,m,rev:state?.rev??-1};send(pending)
+}
+function handle(id,m,rev){
+ let i=state.ps.findIndex(p=>p.id===id)
+ if(m.a==='join'){
+ if(i>=0){broadcast();return}
+ if(state.g||state.ps.length>=(mode==='realm'?4:2)){send({to:id,error:'Комната заполнена или игра уже началась'});return}
+ if(!Number.isInteger(m.h)||!heroes[m.h])return
+ state.ps.push({id,name:String(m.name).slice(0,16)||'Гость',h:m.h});change();return
+ }
+ if(i<0||state.rev!==rev)return
+ if(m.a==='start'&&i===0&&!g&&state.ps.length>=2)state.g=begin(mode,state.ps)
+ else if(m.a==='back'&&i===0&&g?.end)state.g=null
+ else if(m.a==='bot'&&i===0&&!g&&state.ps.length<(mode==='realm'?4:2))state.ps.push({id:uid(),name:'Бот '+state.ps.length,h:(hero+state.ps.length)%4,bot:true})
+ else if(m.a==='remove'&&i===0&&!g&&m.j>0&&state.ps[m.j]){let [p]=state.ps.splice(m.j,1);if(online&&!p.bot)send({to:p.id,error:'Место освобождено организатором'})}
+ else if(m.a==='replace'&&i===0&&g&&!g.end&&m.j>0&&g.p[m.j]&&!g.p[m.j].bot){g.p[m.j].bot=true;state.ps[m.j].bot=true}
+ else if(!apply(g,i,m))return
+ change()
+}
+function broadcast(){state.ps.forEach((p,i)=>{if(i&&!p.bot)send({to:p.id,state:view(state,i)})})}
+const bytes=new TextEncoder()
+async function send(msg){
+ if(!key)return
+ let iv=crypto.getRandomValues(new Uint8Array(12))
+ let buf=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes.encode(JSON.stringify(msg)))
+ let payload=new Uint8Array(12+buf.byteLength);payload.set(iv);payload.set(new Uint8Array(buf),12)
+ for(let c of clients)if(c.connected)c.publish(topic,payload)
+}
+async function receive(buf){
+ try{
+ let b=new Uint8Array(buf),msg=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))))
+ if(host&&msg.id&&msg.m){handle(msg.id,msg.m,msg.rev);return}
+ if(host||msg.to!==me)return
+ last=Date.now()
+ if(msg.error){pending=null;notice=msg.error;render();return}
+ if(!msg.state||msg.state.rev<=(state?.rev??-1))return
+ pending=null;state=msg.state;g=state.g;reset();render()
+ }catch{}
+}
+async function network(){
+ let raw=Uint8Array.from(room.match(/../g),s=>parseInt(s,16))
+ key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])
+ topic='klivlin/realms/v2/'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw))).slice(0,14).join('-')
+ if(!window.mqtt){
+ for(let src of ['https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js','https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js']){
+ await new Promise(done=>{let s=document.createElement('script');s.src=src;s.onload=s.onerror=done;document.head.append(s);setTimeout(done,5000)})
+ if(window.mqtt)break
+ }}
+ if(!window.mqtt){notice='Не удалось загрузить MQTT. Обновите страницу или смените сеть.';render();return}
+ for(let url of ['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081']){
+ let c=window.mqtt.connect(url,{reconnectPeriod:3500,connectTimeout:8000,keepalive:15})
+ clients.push(c);c.on('error',()=>{});c.on('message',(_,b)=>receive(b))
+ c.on('connect',()=>c.subscribe(topic,()=>host?broadcast():pending&&send(pending)))
+ }
+ setInterval(()=>{if(host)broadcast();else if(pending)send(pending);statusLine()},2400)
+}
+function statusLine(){
+ let el=$('#status');if(el)el.textContent=!clients.some(c=>c.connected)?'Подключение к сети…':host?'● В сети':Date.now()-last<12000?'● Связь с ведущим':'Ждём ведущего…'
+}
+function enter(kind){
+ nickname=$('#name').value.trim().slice(0,16)||'Игрок';localStorage.ashName=nickname
+ host=kind!=='join';online=kind!=='solo'
+ let player={id:me,name:nickname,h:hero}
+ if(host){
+ state={ps:[player],g:null,rev:0}
+ if(online){room=uid();location.hash=room;change()}
+ else{state.ps.push({id:uid(),name:'Соперник',bot:true,h:(hero+1)%4});state.g=begin(mode,state.ps);change()}
+ }else{pending={id:me,m:{a:'join',name:nickname,h:hero},rev:-1};render()}
+ if(online)network()
+}
+const titles={realm:'Век империй',duel:'Грани дуэли'}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(label,fn,cl='',off=false)=>`<button class="${cl}" onclick="${fn}" ${off?'disabled':''}>${label}</button>`
+const sendBtn=(label,a,j=-1,cl='primary',off=false)=>btn(label,`request({a:'${a}',j:${j},u:focusUnit,v:selected})`,cl,off)
+function cover(m,link){
+ let d=m==='duel'
+ return `<${link?'a href="?game='+m+'"':'section'} class="cover ${m}">${scene(m)}<span class="tag">${d?'2 игрока':'2–4 игрока'} · ${d?'15–25':'25–45'} мин</span><div class="caption"><small>${d?'II　/　Тактическая дуэль':'I　/　Захват территорий'}</small><h1>${titles[m]}</h1><p>${d?'Выбери героя, вымани соперника из укрытия и разыграй решающую карту.':'Веди народы в поход, захватывай земли и решай, когда империи пора уйти в упадок.'}</p>${link?'<span class="btn primary">Играть <span>⟶</span></span>':''}</div></${link?'a':'section'}>`
+}
+function setup(){
+ return '<div class="layout">'+cover(mode,false)+'<div class="panel setup"><small>'+(room?'Приглашение':'Новая партия')+'</small><h2>'+(room?'Войти в комнату':'За игровой стол')+'</h2><label>Твоё имя<input id="name" maxlength="16" placeholder="Игрок" value="'+esc(nickname)+'"></label>'+(mode==='duel'?'<small>Выбери героя</small>'+heroes.map((h,i)=>btn(symbol(i)+'<span>'+h[0]+' · '+h[1]+'<em>'+h[2]+' · '+h[3]+' ОЗ<br>'+h[4]+' · '+h[5]+' ОЗ</em></span>',`nickname=$('#name').value;hero=${i};render()`,'option '+(hero===i?'on':''))).join(''):'<p>Восемь раундов, восемь народов и случайные сочетания способностей. В комнате можно добавить ботов.</p>')+'<div class="row">'+(room?btn('Присоединиться',"enter('join')",'primary'):btn('Создать комнату',"enter('create')",'primary')+btn('С ботом',"enter('solo')"))+'</div><p class="note">Онлайн по ссылке. Ведущий должен держать вкладку открытой. Используй псевдоним.</p></div></div>'
+}
+function lobby(){
+ return '<section class="panel narrow"><small>'+titles[mode]+'</small><h2>Комната друзей</h2><p>Отправь ссылку всем участникам.</p><input readonly onclick="this.select()" value="'+esc(location.href)+'">'+btn('Скопировать ссылку','copyLink(this)','primary')+'<div class="row"></div>'+state.ps.map((p,i)=>'<div class="between player" style="color:'+colors[i]+'">'+esc(p.name)+(i===0?' · ведущий':'')+(i===mine()?' · ты':'')+(mode==='duel'?' · '+heroes[p.h][0]:'')+(host&&i?sendBtn('Убрать','remove',i,'tiny'):'')+'</div>').join('')+'<div class="row">'+(host?sendBtn('Начать игру','start',-1,'primary',state.ps.length<2)+(state.ps.length<(mode==='realm'?4:2)?sendBtn('+ Бот','bot',-1,''):''):'Ждём начала партии')+'</div><p class="note">Оставь вкладку открытой. При разрыве связи обнови эту же вкладку.</p></section>'
+}
+async function copyLink(el){try{await navigator.clipboard.writeText(location.href);el.textContent='Скопировано ✓'}catch{el.textContent='Выдели и скопируй ссылку выше'}}
+function units(){return g.p.flatMap((p,i)=>p.units.flatMap((x,k)=>x.hp>0?[{...x,i,k}]:[]))}
+function terrain(t){
+ return '<g fill="#ffffff49" transform="translate(0,-5)">'+['<path d="M-19 8Q-15 -1 0 5Q15 -4 20 8M-10 0L-15 -9 -6 -3 -5 -13 -1 1Z"/>','<path d="M-23 10L-7 -15 1 -3 9 -10 23 10Z"/><path fill="#fff9" d="M-14 -4L-7 -15 0 -4 -7 -8Z"/>','<path d="M-20 8L-11 -9 -6 0 0 -16 7 0 12 -7 21 9Z"/>'][t]+'</g>'
+}
+function map(){
+ let realmMode=mode==='realm',i=mine(),mineNow=actor(g)===i&&!g.end
+ let lit=mineNow?(realmMode?(g.phase==='raid'?targets(g):g.phase==='deploy'?owned(g,i):[]):g.phase==='move'&&!g.moved.includes(focusUnit)?reach(g,focusUnit,g.range):g.phase==='play'?g.p[1-i].units.flatMap((x,k)=>canHit(g,focusUnit,k)?[x.at]:[]):[]):[]
+ return '<svg class="map" viewBox="-314 -279 628 558">'+board.map(({q,r,t,zone},j)=>{
+ let c=g.b?.[j],u=!c&&units().find(x=>x.at===j),color=c?.o>=0?colors[c.o]:u?colors[u.i]:null
+ let fill=c?['#655039','#49475e','#265249'][t]:['#403164','#25445c','#592f49'][zone],sel=realmMode?selected===j:(u&&(u.i===i?u.k===focusUnit:u.k===selected))
+ let edge=sel?'#ffffff':lit.includes(j)?'#ffda83':color||'#ffffff30'
+ let label=c?(land[t]+' '+(j+1)):('Клетка '+(j+1))
+ let inner=c?terrain(t)+(c.n?'<circle r="19" fill="'+(color||'#b9afaa')+'"/><text y="7" font-size="21">'+c.n+'</text>':'')+'<text y="-29" font-size="12">'+(j+1)+'</text><text y="32" font-size="13">'+(c.old?'Упадок':lit.includes(j)&&g.phase==='raid'?'⚔ '+price(g,j):j===18?'★ Центр':land[t])+'</text>':u?'<circle r="24" fill="'+color+'"/><g transform="translate(-18 -18)" color="#1b1324">'+symbol(u.k?3:g.p[u.i].h)+'</g><text y="37" font-size="15">'+(u.k?'◆ ':'♛ ')+u.hp+'</text>':'<circle r="3" fill="#ffffff49"/>'
+ return `<g class="hex" role="button" aria-label="${label}" tabindex="0" onclick="cell(${j})" onkeydown="if(event.key==='Enter')cell(${j})" transform="translate(${(q+r/2)*89} ${r*77})" text-anchor="middle"><polygon points="0,-49 42,-24 42,24 0,49 -42,24 -42,-24" fill="${fill}" stroke="${edge}" stroke-width="${sel?5:lit.includes(j)?3:2}" ${c?.old?'stroke-dasharray="6 4"':''}/>${inner}</g>`
+ }).join('')+'</svg>'
+}
+function cell(j){
+ if(g.end)return
+ if(mode==='realm'){selected=j;render();return}
+ let u=units().find(x=>x.at===j)
+ if(u){if(u.i===mine()){focusUnit=u.k;selected=-1}else selected=u.k}
+ else if(g.phase==='move'&&actor(g)===mine()&&!g.moved.includes(focusUnit)&&reach(g,focusUnit,g.range).includes(j)){request({a:'move',u:focusUnit,v:j});return}
+ render()
+}
+function raceName(a){return a?perks[a.k][0]+' '+races[a.r][0].toLowerCase():'Без народа'}
+function empire(){
+ let i=mine(),p=g.p[i],j=selected,c=g.b[j],f=g.phase
+ let info=c?'<p class="note">'+land[board[j].t]+' №'+(j+1)+' · '+(c.o<0?c.n?'Стражи':'Свободно':esc(g.p[c.o].name))+' · отрядов '+c.n+'</p>':''
+ if(g.turn!==i)return info+'<p>Сейчас ходит '+esc(g.p[g.turn].name)+'</p>'
+ if(f==='pick')return '<h3>Выбери народ</h3><p>Цена уходит на пропущенные народы. Накопленные монеты забираешь себе.</p>'+g.market.slice(0,5).map((a,j)=>sendBtn('<span>'+raceName(a)+' · '+(races[a.r][1]+perks[a.k][1])+' войск<em>'+races[a.r][2]+'. '+perks[a.k][2]+'</em></span><strong>−'+j+'<br>+'+a.gold+'</strong>','pick',j,'option',p.gold<j)).join('')
+ let s='<h3>'+raceName(p.army)+'</h3><p>'+races[p.army.r][2]+'. '+perks[p.army.k][2]+'</p>'+info
+ if(f==='ready')return s+'<p>Продолжи поход или оставь по отряду в своих землях и выбери новый народ в следующем раунде.</p><div class="row">'+sendBtn('Продолжить поход','ready')+sendBtn('В упадок','decline',-1,'')+'</div>'
+ s+='<small>Резерв · '+p.pool+'　 Доход · '+score(g,i)+'</small>'
+ if(f==='raid')return s+'<p>Выбери золотой контур. Число у меча — цена. Если войск мало, последнюю атаку решит кубик.</p><div class="row">'+(targets(g).includes(j)?sendBtn(price(g,j)>p.pool?'Рискнуть с кубиком':'Захватить за '+price(g,j),'raid',j):c?.o===i&&!c.old?sendBtn('Покинуть регион','lift',j):'')+sendBtn('К обороне','deploy',-1,'')+'</div>'
+ return s+'<p>'+(g.die!==null?'Кубик дал +'+g.die+'. ':'')+'Перераспредели отряды. Остаток резерва разместится автоматически.</p><div class="row">'+(c?.o===i&&!c.old?sendBtn('− 1','lift',j,'',c.n===1)+sendBtn('+ 1','put',j,'',!p.pool):'')+sendBtn('Завершить ход','finish')+'</div>'
+}
+function battle(){
+ let i=mine(),p=g.p[i],e=g.p[1-i],f=g.phase,id=p.hand[chosen],card=cards[id],turn=actor(g)===i
+ let s='<h3>'+heroes[p.h][0]+'</h3><p>'+heroes[p.h][2]+'</p>'
+ if(!turn)s+='<p class="note">'+(f==='defend'?'Ждём защиты соперника':'Ход соперника')+'</p>'
+ else if(f==='defend')s+='<p class="note">'+heroes[e.h][g.fight.u?4:0]+' атакует · цель — '+heroes[p.h][g.fight.v?4:0]+'. Выбери щит или универсальную карту.</p><div class="row">'+sendBtn('Защититься','defend',chosen,'primary',!['Щ','◆'].includes(card?.[0]))+sendBtn('Принять удар','defend',-1,'')+'</div>'
+ else if(f==='discard')s+='<p>Сбрось лишние карты до семи.</p>'+sendBtn('Сбросить','discard',chosen,'primary',!card)
+ else{
+ s+='<div class="row">'+p.units.map((x,k)=>btn(heroes[p.h][k?4:0]+' ♥ '+Math.max(0,x.hp),`focusUnit=${k};selected=-1;render()`,focusUnit===k?'on':'',x.hp<=0)).join('')+'</div>'
+ if(f==='move')s+='<p class="note">'+(g.moved.includes(focusUnit)?'Выбери второго бойца или заверши манёвр.':'Выбери подсвеченную клетку. Дальность — '+g.range+'. Можно передвинуть обоих бойцов по очереди.')+'</p>'+sendBtn('Завершить манёвр','stop')
+ else s+='<p class="note">Золотой контур отмечает цели. Для удара выбери врага и карту А или ◆. Манёвр даёт карту и движение.</p><div class="row">'+sendBtn('Манёвр','walk')+(card?sendBtn('Манёвр +'+card[2],'walk',chosen,''):'')+(card?.[0]==='✦'?sendBtn('Применить','scheme',chosen):sendBtn('Атака'+(selected>=0?' · '+heroes[e.h][selected?4:0]:''),'hit',chosen,'primary',!canHit(g,focusUnit,selected)||!['А','◆'].includes(card?.[0])))+'</div>'
+ }
+ return s+'<small>Рука · '+p.hand.length+'　 Колода · '+(p.deck.length??p.deck)+'　 Сброс · '+p.pile.length+'</small><div class="hand">'+p.hand.map((id,j)=>{let [type,n,b,name,effect]=cards[id];return btn('<b>'+type+' '+(n||'')+'</b>'+name+'<em>'+effect+'</em><em>Усиление +'+b+'</em>',`chosen=chosen===${j}?-1:${j};render()`,'card '+(j===chosen?'on':''))}).join('')+'</div>'
+}
+function play(){
+ let r=mode==='realm',i=mine(),a=actor(g)
+ let players=g.p.map((p,k)=>'<div class="player '+(a===k?'active':'')+'" style="color:'+colors[k]+'"><b>'+esc(p.name)+(k===i?' · ты':'')+'</b><div>'+(r?raceName(p.army)+' · '+p.gold+' монет'+(p.old?'<br>Упадок · '+races[p.old.r][0]:''):heroes[p.h][0]+' ♥ '+Math.max(0,p.units[0].hp)+' · '+heroes[p.h][4]+' ♥ '+Math.max(0,p.units[1].hp)+'<br>В руке '+(p.hand.length??p.hand)+' · колода '+(p.deck.length??p.deck))+'</div></div>').join('')
+ return '<div class="between"><h2>'+titles[mode]+'</h2><strong class="gold">Раунд '+g.round+(r?' / 8':' · Действия '+g.ap)+'</strong></div><div class="players">'+players+'</div>'+(g.end?'<div class="panel"><small>Итог партии</small><h2>'+esc(g.end)+'</h2>'+(host?online?sendBtn('В лобби за реваншем','back'):sendBtn('Реванш','back'):'Ждём ведущего')+'</div>':'')+'<div class="layout"><div>'+map()+'<p class="note">'+(r?'Цвет жетона — владелец. Пунктир — упадок.':'♛ Герой　◆ Спутник　·　Цвет поля задаёт дальнюю зону.')+'</p></div><div><div class="panel"><small>'+(g.end?'Партия завершена':a===i?'Твой ход':'Ходит '+esc(g.p[a].name))+'</small>'+(g.end?'':r?empire():battle())+'</div><div class="panel logs"><small>Хроника партии</small>'+g.log.slice(0,5).map(x=>'<div>'+esc(x)+'</div>').join('')+'</div></div></div>'
+}
+function modal(html){
+ let d=$('#dialog');d.innerHTML='<div class="between"><h3>'+titles[mode]+'</h3>'+btn('Закрыть',"$('#dialog').close()",'tiny')+'</div>'+html;d.showModal()
+}
+function rules(){
+ modal(mode==='realm'?`<p>Побеждает самый богатый через 8 раундов. При равенстве победа общая. На старте у каждого 5 монет.</p>
+ <h3>Поход</h3><p>Выбери народ с особенностью. За каждый пропущенный вариант плати монету. Начинай с края карты, затем бери соседние земли. Для захвата нужны 2 отряда плюс по одному за каждый жетон и за горы. Серые стражи нейтральны. Захват своего региона в упадке тоже возможен.</p>
+ <p>Если немного не хватает, можно один раз бросить кубик с гранями 0, 0, 0, 1, 2, 3. После этого поход заканчивается. Защитник теряет один отряд, остальные уходят в резерв. Жетоны в упадке исчезают при поражении.</p>
+ <h3>Оборона и доход</h3><p>Перемещай войска через резерв. Оставь минимум один отряд на регион. В конце хода каждая земля приносит монету, включая упадок. Бонусы народа действуют только в активной фазе, кроме явно указанных.</p>
+ <h3>Следующий ход</h3><p>Продолжи поход, забрав лишние войска в резерв, или отправь народ в упадок. Это занимает ход и приносит доход. Предыдущий народ в упадке покидает карту. В следующем раунде бери новый народ.</p>`:`<p>Снизь здоровье чужого героя до нуля. Гибель спутника не завершает бой. У каждого героя 30 карт, 5 на старте.</p>
+ <h3>Два действия за ход</h3><p>Манёвр — возьми карту и передвинь каждого своего бойца один раз на расстояние до двух клеток. Можно сбросить карту для усиления дальности. Сквозь врагов пройти нельзя. Пустая колода наносит герою 2 урона за каждый несостоявшийся добор.</p>
+ <p>Атака — выбери своего бойца, цель и карту. Любой боец бьёт соседей. Герои дальнего боя также атакуют в пределах своего цвета поля. Спутники бьют только вблизи.</p>
+ <p>А — атака, Щ — защита, ◆ — оба варианта. Защита выбирается вслепую. Разница между атакой и защитой даёт урон, минимум 0. Победа атакующего требует урона. Эффекты карты описаны на ней.</p>
+ <p>✦ — отдельное действие, применяй карту без цели. В конце хода оставь не более семи карт.</p>`)
+}
+function manage(){modal('<p>Если друг вышел, его место до конца партии может занять бот.</p>'+g.p.map((p,i)=>i&&!p.bot?btn('Заменить · '+esc(p.name),`if(confirm('Передать место боту до конца партии?')){request({a:'replace',j:${i}});$('#dialog').close()}`):'').join(''))}
+function render(){
+ let head='<header><a class="brand" href="./" onclick="return !online||confirm(\'Выйти из комнаты?\')"><b>♛</b> Две легенды</a><div class="row">'+(online?'<span id="status"></span>':'')+(mode?btn('Правила','rules()','tiny'):'<span class="muted">Настольные игры онлайн</span>')+(online&&g&&host&&!g.end?btn('Игроки','manage()','tiny'):'')+'</div></header>'
+ root.innerHTML=head+'<main class="'+mode+'"><div class="notice">'+esc(notice)+'</div>'+(!mode?'<div class="covers">'+cover('realm',true)+cover('duel',true)+'</div>':g?play():state?lobby():online?'<div class="panel narrow"><h2>Вход в комнату</h2><p>Если подключение затянулось, проверь, что у ведущего открыта игра.</p><a href="?game='+mode+'">Вернуться</a></div>':setup())+'</main>'
+ statusLine()
+}
+mode=new URLSearchParams(location.search).get('game')
+if(!['realm','duel'].includes(mode))mode=''
+room=/^#[0-9a-f]{32}$/.test(location.hash)?location.hash.slice(1):''
+if(room&&mode&&sessionStorage['ash'+room]){
+ state=JSON.parse(sessionStorage['ash'+room]);host=online=true;change();network()
+}else render()
+</script></body></html>
